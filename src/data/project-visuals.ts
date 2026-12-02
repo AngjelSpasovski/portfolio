@@ -10,8 +10,6 @@ export type ProjectVisual = {
     darkSrc?: `/${string}`;
     alt: string;
   };
-  title: string;
-  type: string;
   main: ProjectVisualImage;
   thumbnails: ProjectVisualImage[];
   tone: "blue" | "cyan";
@@ -32,8 +30,6 @@ export function getProjectVisuals(locale: Locale): Record<ProjectVisualId, Proje
         src: "/images/projects/dbstore/logo.png",
         alt: locale === "mk" ? "Лого на DBStore" : "DBStore logo",
       },
-      title: "DB Store",
-      type: locale === "mk" ? "Веб-продукт во живо" : "Live product website",
       main: {
         src: "/images/projects/dbstore/home.webp",
         alt: locale === "mk" ? "Преглед на почетната страница на DBStore" : "DBStore home page preview",
@@ -61,8 +57,6 @@ export function getProjectVisuals(locale: Locale): Record<ProjectVisualId, Proje
         darkSrc: "/images/projects/portfolio/brand-mark-on-dark.svg",
         alt: locale === "mk" ? "Монограм AS" : "AS monogram",
       },
-      title: "Angjel Spasovski Portfolio",
-      type: locale === "mk" ? "Лично software-engineering портфолио" : "Personal software-engineering portfolio",
       main: {
         src: "/images/projects/portfolio/home.webp",
         alt: locale === "mk" ? "Почетна секција на портфолиото" : "Portfolio home section",
@@ -88,8 +82,6 @@ export function getProjectVisuals(locale: Locale): Record<ProjectVisualId, Proje
         src: "/images/projects/opera-mes/logo-transparent.png",
         alt: locale === "mk" ? "Лого на Opera MES" : "Opera MES logo",
       },
-      title: "Opera MES",
-      type: locale === "mk" ? "Приватен enterprise производ" : "Private enterprise product",
       main: {
         src: "/images/projects/opera-mes/machines.webp",
         alt: locale === "mk" ? "Преглед на интерфејсот за машини во Opera MES" : "Opera MES machines interface preview",
@@ -119,8 +111,6 @@ export function getProjectVisuals(locale: Locale): Record<ProjectVisualId, Proje
         darkSrc: "/images/projects/dentcare/logo-on-dark.svg",
         alt: locale === "mk" ? "Лого на DentCare Macedonia" : "DentCare Macedonia logo",
       },
-      title: "DentCare Macedonia",
-      type: locale === "mk" ? "Веб-страница за дентален туризам" : "Dental tourism website",
       main: {
         src: "/images/projects/dentcare/home.webp",
         alt:

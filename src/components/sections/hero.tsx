@@ -54,8 +54,8 @@ export function Hero({ content }: { content: SiteContent }) {
               href={projectsHref}
               className={buttonVariants({
                 size: "lg",
-                className:
-                  "h-11 rounded-full bg-blue-600 px-7 font-bold text-white shadow-sm hover:bg-blue-700 dark:bg-blue-500 dark:text-white dark:hover:bg-blue-400",
+                variant: "brand",
+                className: "h-11 rounded-full px-7",
               })}
             >
               {content.hero.primaryCta}

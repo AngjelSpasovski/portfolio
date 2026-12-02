@@ -5,41 +5,15 @@ import { ArrowUpRight, BookOpenText, X } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import type { ProjectItem } from "@/i18n/types";
+import type { CaseStudyLabels, ProjectItem } from "@/i18n/types";
 import { cn } from "@/lib/utils";
 
-type ProjectDetailsProps = {
-  locale: "en" | "mk";
+type ProjectCaseStudyDialogProps = {
+  labels: CaseStudyLabels;
   project: ProjectItem;
 };
 
-const labels = {
-  en: {
-    trigger: "View case study",
-    close: "Close project details",
-    context: "Context",
-    role: "Role",
-    challenge: "Challenge",
-    contribution: "Contribution",
-    outcome: "Outcome",
-    technologies: "Full technology stack",
-    visit: "Visit live project",
-  },
-  mk: {
-    trigger: "Види case study",
-    close: "Затвори ги деталите за проектот",
-    context: "Контекст",
-    role: "Улога",
-    challenge: "Предизвик",
-    contribution: "Придонес",
-    outcome: "Резултат",
-    technologies: "Целосен технолошки стек",
-    visit: "Отвори го проектот",
-  },
-} as const;
-
-export function ProjectDetails({ locale, project }: ProjectDetailsProps) {
-  const copy = labels[locale];
+export function ProjectCaseStudyDialog({ labels: copy, project }: ProjectCaseStudyDialogProps) {
   const sections = [
     [copy.context, project.caseStudy.context],
     [copy.role, project.caseStudy.role],
@@ -120,10 +94,10 @@ export function ProjectDetails({ locale, project }: ProjectDetailsProps) {
                 href={project.href}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-9 inline-flex h-10 items-center justify-center rounded-full bg-blue-600 px-5 text-sm font-bold text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:bg-blue-500 dark:hover:bg-blue-400"
+                className={buttonVariants({ variant: "brand", className: "mt-9 h-10 gap-2 rounded-full px-5" })}
               >
                 {copy.visit}
-                <ArrowUpRight className="ml-2 size-4" />
+                <ArrowUpRight className="size-4" />
               </a>
             ) : null}
           </Dialog.Popup>

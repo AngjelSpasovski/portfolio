@@ -1,7 +1,14 @@
 {
   "profile": {
     "careerStartYear": 2015,
-    "locationCode": "MK",
+    "headline": {
+      "en": "Frontend engineer with {years} years of experience building data-heavy enterprise applications in Angular: production analytics, dashboards, configurable interfaces, and the internal tooling behind them.",
+      "mk": "Frontend инженер со {years} години искуство во градење enterprise апликации со многу податоци во Angular: анализа на производство, контролни табли, прилагодливи интерфејси и внатрешните алатки зад нив."
+    },
+    "location": {
+      "en": "Skopje, Macedonia",
+      "mk": "Скопје, Македонија"
+    },
     "summary": {
       "en": [
         "I currently work on two active products: Opera MES, a Manufacturing Execution System I have helped build since 2018, and DB Store, a B2B real-estate platform with 200+ users, where I work part-time and hold an equity share.",

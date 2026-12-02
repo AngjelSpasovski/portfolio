@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script";
 import "@/app/globals.css";
 
-import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeProvider } from "@/components/providers/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { siteConfig } from "@/config/site";
+import { content, type Locale } from "@/i18n/content";
 import { assetPath } from "@/lib/asset-path";
+
+const defaultMeta = content.en.meta;
+
+const themeScript = `try{var t=localStorage.getItem("portfolio-theme");if(t==="light"||(t!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.classList.remove("dark")}}catch{}`;
 
 const inter = Inter({
   subsets: ["latin", "cyrillic"],
@@ -20,15 +24,13 @@ export const metadata: Metadata = {
     default: siteConfig.title,
     template: `%s | ${siteConfig.name}`,
   },
-  description:
-    "Software Engineer portfolio focused on frontend engineering, enterprise web applications, and practical product work.",
+  description: defaultMeta.description,
   icons: {
     icon: assetPath(siteConfig.paths.favicon),
   },
   openGraph: {
     title: siteConfig.title,
-    description:
-      "Frontend engineering, enterprise web applications, and practical product work.",
+    description: defaultMeta.socialDescription,
     type: "website",
     siteName: `${siteConfig.name} Portfolio`,
     images: [
@@ -43,8 +45,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
-    description:
-      "Frontend engineering, enterprise web applications, and practical product work.",
+    description: defaultMeta.socialDescription,
     images: [assetPath(siteConfig.paths.ogImage)],
   },
 };
@@ -54,7 +55,7 @@ export default function DocumentShell({
   locale = "en",
 }: Readonly<{
   children: React.ReactNode;
-  locale?: "en" | "mk";
+  locale?: Locale;
 }>) {
   return (
     <html
@@ -63,12 +64,13 @@ export default function DocumentShell({
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
+      {/* The App Router root layout owns <head>; this lint rule targets the Pages Router. */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
+      <head>
+        {/* Server-rendered inline script: applies the saved or device theme before first paint. */}
+        <script id="portfolio-theme" dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
-        {/* Shared document shell is rendered only by root layouts. */}
-        {/* eslint-disable-next-line @next/next/no-before-interactive-script-outside-document */}
-        <Script id="portfolio-theme" strategy="beforeInteractive">
-          {`try{var t=localStorage.getItem("portfolio-theme");if(t==="light"||(t!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.classList.remove("dark")}}catch{}`}
-        </Script>
         <ThemeProvider>
           <TooltipProvider>{children}</TooltipProvider>
         </ThemeProvider>

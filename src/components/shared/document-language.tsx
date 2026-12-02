@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import type { Locale } from "@/i18n/content";
+import type { Locale } from "@/i18n/types";
 
 export function DocumentLanguage({ locale }: { locale: Locale }) {
   React.useEffect(() => {

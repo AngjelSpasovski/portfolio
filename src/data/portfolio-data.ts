@@ -54,7 +54,7 @@ type ProjectRecord = {
   featuredTechnologies: string[];
   cvTechnologies?: string[];
   links: { live?: string; repository?: string };
-  visualId?: ProjectVisualId;
+  visualId: ProjectVisualId;
 };
 
 type CertificationRecord = {
@@ -70,7 +70,9 @@ type CertificationRecord = {
 export type PortfolioData = {
   profile: {
     careerStartYear: number;
-    locationCode: string;
+    /** `{years}` is replaced with the derived experience label, e.g. "10+". */
+    headline: LocalizedText;
+    location: LocalizedText;
     summary: LocalizedList;
   };
   experience: ExperienceRecord[];
@@ -105,6 +107,12 @@ function isAbsoluteHttpUrl(value: string) {
 function validatePortfolioData(data: PortfolioData) {
   if (!data.profile.summary.en.length || !data.profile.summary.mk.length) {
     throw new Error("Portfolio profile summary is incomplete.");
+  }
+  if (![data.profile.headline, data.profile.location].every(hasLocalizedText)) {
+    throw new Error("Portfolio profile headline or location is incomplete.");
+  }
+  if (!Object.values(data.profile.headline).every((text) => text.includes("{years}"))) {
+    throw new Error("Portfolio profile headline must contain the {years} placeholder.");
   }
 
   assertUnique(data.experience.map((item) => item.id), "experience IDs");
@@ -154,8 +162,8 @@ function validatePortfolioData(data: PortfolioData) {
     if (project.visibility === "private" && (project.links.live || project.links.repository)) {
       throw new Error(`Private project '${project.id}' cannot expose public links.`);
     }
-    if (project.visualId && !projectVisualIds.includes(project.visualId)) {
-      throw new Error(`Project '${project.id}' references an unknown visual ID.`);
+    if (!projectVisualIds.includes(project.visualId)) {
+      throw new Error(`Project '${project.id}' needs a known visual ID.`);
     }
   }
 
@@ -180,6 +188,15 @@ function validatePortfolioData(data: PortfolioData) {
 
 export const portfolioData = rawPortfolioData as unknown as PortfolioData;
 validatePortfolioData(portfolioData);
+
+export function getExperienceYearsLabel(now = new Date()) {
+  const years = now.getUTCFullYear() - portfolioData.profile.careerStartYear;
+  return `${Math.max(10, Math.floor(years / 10) * 10)}+`;
+}
+
+export function getProfileHeadline(locale: DataLocale) {
+  return portfolioData.profile.headline[locale].replace("{years}", getExperienceYearsLabel());
+}
 
 export function localized(text: LocalizedText, locale: DataLocale) {
   return text[locale];

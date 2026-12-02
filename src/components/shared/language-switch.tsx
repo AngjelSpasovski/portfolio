@@ -3,13 +3,16 @@
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
-import { localeConfig, type Locale } from "@/i18n/content";
+import { localeConfig } from "@/i18n/locale-config";
+import type { Locale } from "@/i18n/types";
 
 export const LANGUAGE_SWITCH_SECTION_KEY = "portfolio-language-switch-section";
 
 type LanguageSwitchProps = {
   locale: Locale;
   activeHref?: string;
+  label: string;
+  accessibleLabel: string;
 };
 
 function getTargetSectionId(locale: Locale, activeHref?: string) {
@@ -22,13 +25,10 @@ function getTargetSectionId(locale: Locale, activeHref?: string) {
   return currentSectionKey ? localeConfig[targetLocale].sectionIds[currentSectionKey] : "";
 }
 
-export function LanguageSwitch({ locale, activeHref }: LanguageSwitchProps) {
+export function LanguageSwitch({ locale, activeHref, label, accessibleLabel }: LanguageSwitchProps) {
   const targetLocale: Locale = locale === "en" ? "mk" : "en";
   const target = localeConfig[targetLocale].path;
   const targetSectionId = getTargetSectionId(locale, activeHref);
-  const label = locale === "en" ? "MK" : "EN";
-  const accessibleLabel =
-    locale === "en" ? "Switch language to Macedonian" : "Промени го јазикот на англиски";
 
   return (
     <Link

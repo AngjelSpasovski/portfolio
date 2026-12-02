@@ -4,7 +4,7 @@ Domain content is stored once in `src/data/portfolio-data.json`. The website and
 
 ## Change Existing Copy
 
-1. Update domain facts in `src/data/portfolio-data.json` or UI-only copy in `src/i18n/content.ts`.
+1. Update domain facts in `src/data/portfolio-data.json` or UI-only copy in `src/i18n/en.ts` and `src/i18n/mk.ts`.
 2. Keep the meaning equivalent while using natural phrasing in each language.
 3. Verify both `/en/` and `/mk/` at desktop and mobile widths.
 4. Regenerate the CV when shared facts change.

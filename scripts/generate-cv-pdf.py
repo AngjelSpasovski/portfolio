@@ -1,4 +1,6 @@
 import json
+import tempfile
+from datetime import date
 from pathlib import Path
 
 from PIL import Image as PILImage
@@ -17,16 +19,14 @@ from reportlab.platypus import Flowable, Image as RLImage, KeepTogether, Paragra
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE_IMAGE = ROOT / "public" / "images" / "profile.jpg"
-TMP_AVATAR = ROOT / "output" / "pdf" / "profile-avatar.png"
+TMP_AVATAR = Path(tempfile.gettempdir()) / "portfolio-cv-profile-avatar.png"
 PORTFOLIO_DATA_FILE = ROOT / "src" / "data" / "portfolio-data.json"
 PORTFOLIO_URL = "https://angjelspasovski.github.io/portfolio/{locale}/"
 
 OUTPUTS = {
     locale: {
         "designed_public": ROOT / "public" / "cv" / f"angjel-spasovski-cv-{locale}.pdf",
-        "designed_copy": ROOT / "output" / "pdf" / f"angjel-spasovski-cv-{locale}.pdf",
         "ats_public": ROOT / "public" / "cv" / f"angjel-spasovski-ats-cv-{locale}.pdf",
-        "ats_copy": ROOT / "output" / "pdf" / f"angjel-spasovski-ats-cv-{locale}.pdf",
     }
     for locale in ("en", "mk")
 }
@@ -63,8 +63,6 @@ COPY = {
     "en": {
         "name": "ANGJEL SPASOVSKI",
         "role": "Software Engineer",
-        "hero_summary": "Frontend engineer with 10+ years of experience building data-heavy enterprise applications in Angular: production analytics, dashboards, configurable interfaces, and the internal tooling behind them.",
-        "location": "Skopje, Macedonia",
         "page": "Page",
         "portfolio_qr": "Portfolio",
         "profile": "Profile",
@@ -89,8 +87,6 @@ COPY = {
     "mk": {
         "name": "АНЃЕЛ СПАСОВСКИ",
         "role": "Софтверски инженер",
-        "hero_summary": "Frontend инженер со 10+ години искуство во градење enterprise апликации со многу податоци во Angular: анализа на производство, контролни табли, прилагодливи интерфејси и внатрешните алатки зад нив.",
-        "location": "Скопје, Македонија",
         "page": "Страница",
         "portfolio_qr": "Портфолио",
         "profile": "Профил",
@@ -384,9 +380,7 @@ def build_designed_cv(locale):
     copy = COPY[locale]
     data = document_data(locale)
     output_public = OUTPUTS[locale]["designed_public"]
-    output_copy = OUTPUTS[locale]["designed_copy"]
     output_public.parent.mkdir(parents=True, exist_ok=True)
-    output_copy.parent.mkdir(parents=True, exist_ok=True)
 
     doc = SimpleDocTemplate(
         str(output_public),
@@ -438,9 +432,7 @@ def build_designed_cv(locale):
 
     header = make_header(locale)
     doc.build(story, onFirstPage=header, onLaterPages=header)
-    output_copy.write_bytes(output_public.read_bytes())
     print(output_public)
-    print(output_copy)
 
 
 def ats_section(story, title):
@@ -467,9 +459,7 @@ def build_ats_cv(locale):
     copy = COPY[locale]
     data = document_data(locale)
     output_public = OUTPUTS[locale]["ats_public"]
-    output_copy = OUTPUTS[locale]["ats_copy"]
     output_public.parent.mkdir(parents=True, exist_ok=True)
-    output_copy.parent.mkdir(parents=True, exist_ok=True)
 
     doc = SimpleDocTemplate(
         str(output_public),
@@ -541,9 +531,7 @@ def build_ats_cv(locale):
 
     ats_footer = make_ats_footer(locale)
     doc.build(story, onFirstPage=ats_footer, onLaterPages=ats_footer)
-    output_copy.write_bytes(output_public.read_bytes())
     print(output_public)
-    print(output_copy)
 
 
 BASE_STYLES = getSampleStyleSheet()
@@ -692,6 +680,17 @@ ATS_STYLES = {
 
 with PORTFOLIO_DATA_FILE.open(encoding="utf-8") as data_file:
     PORTFOLIO_DATA = json.load(data_file)
+
+
+def experience_years_label():
+    years = date.today().year - PORTFOLIO_DATA["profile"]["careerStartYear"]
+    return f"{max(10, years // 10 * 10)}+"
+
+
+# Shared profile facts come from the same JSON as the website.
+for _locale, _copy in COPY.items():
+    _copy["hero_summary"] = PORTFOLIO_DATA["profile"]["headline"][_locale].replace("{years}", experience_years_label())
+    _copy["location"] = PORTFOLIO_DATA["profile"]["location"][_locale]
 
 def document_data(locale):
     date_prefix = "Issued " if locale == "en" else "Издадено "

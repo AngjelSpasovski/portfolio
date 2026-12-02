@@ -51,7 +51,7 @@ type PortfolioProject = {
     live?: string;
     repository?: string;
   };
-  visualId?: string;
+  visualId: string;
 };
 ```
 
@@ -98,7 +98,7 @@ type PortfolioCertification = {
 - Every visible localized value has both `en` and `mk` text.
 - Public projects have a valid absolute live or repository URL.
 - Private projects have no repository or internal product URL.
-- `visualId` references a known visual configuration.
+- `visualId` is required and references a known visual configuration.
 - Images have localized alt text.
 - Sensitive images use curated or synthetic data; blur alone is not treated as a privacy guarantee.
 - Technology labels use one canonical spelling and have no duplicates.
@@ -127,7 +127,10 @@ type PortfolioCertification = {
 
 - canonical domain data: `src/data/portfolio-data.json`
 - data types and validation: `src/data/portfolio-data.ts`
-- localized UI composition: `src/i18n/content.ts`
+- localized UI copy: `src/i18n/en.ts`, `src/i18n/mk.ts` (combined in `src/i18n/content.ts`)
+- locale routes and section IDs: `src/i18n/locale-config.ts`
+- data-to-UI mapping: `src/i18n/selectors.ts`
+- page metadata: `src/i18n/metadata.ts`
 - rendered UI contract: `src/i18n/types.ts`
 - visual preview data: `src/data/project-visuals.ts`
 - shared public values: `src/config/site.ts`

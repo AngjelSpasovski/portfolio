@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
-import { localeConfig, type Locale } from "@/i18n/content";
+import { localeConfig } from "@/i18n/locale-config";
+import type { Locale } from "@/i18n/types";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 
-export function BackToTop({ locale }: { locale: Locale }) {
+export function BackToTop({ locale, label }: { locale: Locale; label: string }) {
   const [visible, setVisible] = useState(false);
   const homeId = localeConfig[locale].sectionIds.home;
-  const label = locale === "mk" ? "Врати се на почеток" : "Back to top";
 
   useEffect(() => {
     const home = document.getElementById(homeId);

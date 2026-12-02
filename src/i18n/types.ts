@@ -27,10 +27,8 @@ export type SkillGroup = {
 
 export type ProjectItem = {
   id: string;
-  current: boolean;
   categoryLabel: string;
   title: string;
-  type: string;
   period: string;
   company: string;
   description: string;
@@ -44,7 +42,7 @@ export type ProjectItem = {
     outcome: string;
   };
   href?: string;
-  visualId?: ProjectVisualId;
+  visualId: ProjectVisualId;
 };
 
 export type CertificationItem = {
@@ -55,9 +53,46 @@ export type CertificationItem = {
   credentialUrl?: string;
 };
 
+export type UiLabels = {
+  skipToContent: string;
+  roleLabel: string;
+  backToTop: string;
+  navigation: {
+    primary: string;
+    mobile: string;
+    open: string;
+    close: string;
+  };
+  theme: {
+    switchToLight: string;
+    switchToDark: string;
+  };
+  languageSwitch: string;
+};
+
+export type CaseStudyLabels = {
+  trigger: string;
+  close: string;
+  context: string;
+  role: string;
+  challenge: string;
+  contribution: string;
+  outcome: string;
+  technologies: string;
+  visit: string;
+};
+
+export type PageMeta = {
+  title: string;
+  description: string;
+  socialDescription: string;
+  ogLocale: string;
+};
+
 export type SiteContent = {
   locale: Locale;
-  langLabel: string;
+  meta: PageMeta;
+  ui: UiLabels;
   switchLabel: string;
   nav: NavItem[];
   social: {
@@ -84,24 +119,31 @@ export type SiteContent = {
     tag: string;
     title: string;
     paragraphs: string[];
+    focusLabel: string;
+    focusItems: string[];
     facts: { label: string; value: string; icon: LucideIcon }[];
   };
   experience: {
     tag: string;
     title: string;
     subtitle: string;
+    currentLabel: string;
     items: ExperienceItem[];
   };
   skills: {
     tag: string;
     title: string;
     subtitle: string;
+    coreFocusLabel: string;
     groups: SkillGroup[];
   };
   projects: {
     tag: string;
     title: string;
     subtitle: string;
+    visitLabel: string;
+    privateLabel: string;
+    caseStudyLabels: CaseStudyLabels;
     items: ProjectItem[];
   };
   certifications: {
@@ -118,6 +160,7 @@ export type SiteContent = {
     tag: string;
     title: string;
     text: string;
+    directEmailLabel: string;
     emailLabel: string;
     githubLabel: string;
     linkedinLabel: string;

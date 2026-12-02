@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
 import DocumentShell from "@/components/layout/document-shell";
+import { isLocale, locales } from "@/i18n/content";
 export { metadata } from "@/components/layout/document-shell";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [{ locale: "en" }, { locale: "mk" }];
+  return locales.map((locale) => ({ locale }));
 }
 
 export default async function LocaleLayout({ children, params }: {
@@ -13,6 +14,6 @@ export default async function LocaleLayout({ children, params }: {
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  if (locale !== "en" && locale !== "mk") notFound();
+  if (!isLocale(locale)) notFound();
   return <DocumentShell locale={locale}>{children}</DocumentShell>;
 }

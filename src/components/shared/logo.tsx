@@ -1,11 +1,9 @@
 import Link from "next/link";
 
-import type { Locale } from "@/i18n/content";
-import { localeConfig } from "@/i18n/content";
+import { localeConfig } from "@/i18n/locale-config";
+import type { Locale } from "@/i18n/types";
 
-export function Logo({ locale }: { locale: Locale }) {
-  const roleLabel = locale === "mk" ? "Софтверски инженер" : "Software Engineer";
-
+export function Logo({ locale, roleLabel }: { locale: Locale; roleLabel: string }) {
   return (
     <Link
       href={localeConfig[locale].path}

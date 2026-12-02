@@ -10,7 +10,7 @@ export function Footer({ content }: { content: SiteContent }) {
     <footer className="border-t border-border bg-muted/30 px-5 py-10">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-3">
-          <Logo locale={content.locale} />
+          <Logo locale={content.locale} roleLabel={content.ui.roleLabel} />
           <p className="max-w-md text-sm text-muted-foreground">{content.footer}</p>
           <a
             href={content.social.email}

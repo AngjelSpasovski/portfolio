@@ -1,19 +1,19 @@
 import { notFound } from "next/navigation";
-import EnglishHome, { metadata as englishMetadata } from "@/i18n/pages/english";
-import MacedonianHome, { metadata as macedonianMetadata } from "@/i18n/pages/macedonian";
+
+import { PortfolioPage } from "@/components/layout/portfolio-page";
+import { isLocale } from "@/i18n/content";
+import { buildPageMetadata } from "@/i18n/metadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
-  if (locale === "mk") return macedonianMetadata;
-  if (locale === "en") return englishMetadata;
-  notFound();
+  if (!isLocale(locale)) notFound();
+  return buildPageMetadata(locale);
 }
 
 export default async function LocalePage({ params }: Props) {
   const { locale } = await params;
-  if (locale === "mk") return <MacedonianHome />;
-  if (locale === "en") return <EnglishHome />;
-  notFound();
+  if (!isLocale(locale)) notFound();
+  return <PortfolioPage locale={locale} />;
 }

@@ -51,7 +51,6 @@ The CV generator writes:
 - `public/cv/angjel-spasovski-cv-mk.pdf`
 - `public/cv/angjel-spasovski-ats-cv-en.pdf`
 - `public/cv/angjel-spasovski-ats-cv-mk.pdf`
-- matching review copies under `output/pdf/`
 
 The designed CV is intended for direct reading and portfolio presentation. The ATS CV uses a single-column, photo-free layout with standard headings and selectable text for application systems. Both variants are generated in English and Macedonian, and the locale suffix is part of the download filename.
 

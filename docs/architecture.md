@@ -6,7 +6,7 @@ The application is a statically exported Next.js portfolio deployed to GitHub Pa
 
 The current application has no server runtime, database, authentication, or API routes.
 
-`src/app/[locale]/layout.tsx` statically generates only EN and MK and supplies the initial HTML language through a shared document shell. The root redirect has its own `(entry)` layout; route groups add no URL segments. Locale metadata lives in `src/i18n/pages`. The client language synchronizer also maintains `lang` during navigation.
+`src/app/[locale]/layout.tsx` statically generates only EN and MK and supplies the initial HTML language through a shared document shell. The root redirect has its own `(entry)` layout; route groups add no URL segments. Locale metadata is built by `buildPageMetadata` in `src/i18n/metadata.ts` from the `meta` copy in `src/i18n/content.ts`. The client language synchronizer also maintains `lang` during navigation.
 
 The floating back-to-top control appears after Home leaves the viewport, preserves the locale URL, respects reduced motion, and returns keyboard focus to the main heading. Work History uses one responsive CSS axis for both the line and marker centers.
 
@@ -38,7 +38,8 @@ To run E2E against an existing local server in PowerShell, set `$env:E2E_BASE_UR
 ## Source Ownership
 
 - `src/app` - routes, metadata, sitemap, robots, and global CSS
-- `src/components/layout` - header and footer
+- `src/components/layout` - document shell, page composition, header, and footer
+- `src/components/providers` - React context providers (theme)
 - `src/components/sections` - portfolio sections
 - `src/components/shared` - reusable behavior and presentation
 - `src/components/ui` - low-level UI primitives
@@ -66,7 +67,7 @@ The data flow is:
 5. A validation step rejects incomplete or inconsistent entries.
 6. The Python CV generator reads the same JSON directly.
 
-UI navigation and section copy remain in `src/i18n/content.ts` because they are presentation-specific translations, not reusable domain records. Project visuals remain in `src/data/project-visuals.ts` and reference the same project IDs.
+UI navigation and section copy live in `src/i18n/en.ts` and `src/i18n/mk.ts` (combined by `src/i18n/content.ts`) because they are presentation-specific translations, not reusable domain records. Project visuals remain in `src/data/project-visuals.ts` and reference the same project IDs.
 
 ## Styling Boundary
 

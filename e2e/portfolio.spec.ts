@@ -28,7 +28,7 @@ test.describe("section-aware locale navigation", () => {
 
     const projectsLink = page
       .getByRole("navigation", { name: "Primary navigation" })
-      .getByRole("button", { name: "Projects" });
+      .getByRole("link", { name: "Projects" });
     await expect(projectsLink).toHaveAttribute("aria-current", "location");
 
     await page.getByRole("link", { name: "Switch language to Macedonian" }).click();
@@ -38,7 +38,7 @@ test.describe("section-aware locale navigation", () => {
     await expect(
       page
         .getByRole("navigation", { name: "Главна навигација" })
-        .getByRole("button", { name: "Проекти" }),
+        .getByRole("link", { name: "Проекти" }),
     ).toHaveAttribute("aria-current", "location");
   });
 

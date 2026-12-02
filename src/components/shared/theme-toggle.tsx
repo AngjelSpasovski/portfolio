@@ -3,20 +3,13 @@
 import { Moon, Sun } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { usePortfolioTheme } from "@/components/theme-provider";
-import type { Locale } from "@/i18n/content";
+import { usePortfolioTheme } from "@/components/providers/theme-provider";
+import type { UiLabels } from "@/i18n/types";
 
-export function ThemeToggle({ locale }: { locale: Locale }) {
+export function ThemeToggle({ labels }: { labels: UiLabels["theme"] }) {
   const { theme, toggleTheme } = usePortfolioTheme();
   const isDark = theme === "dark";
-  const label =
-    locale === "mk"
-      ? isDark
-        ? "Префрли на светла тема"
-        : "Префрли на темна тема"
-      : isDark
-        ? "Switch to light theme"
-        : "Switch to dark theme";
+  const label = isDark ? labels.switchToLight : labels.switchToDark;
 
   return (
     <Button

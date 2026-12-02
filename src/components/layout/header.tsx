@@ -3,44 +3,42 @@
 import { Menu, X } from "lucide-react";
 import * as React from "react";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { LANGUAGE_SWITCH_SECTION_KEY, LanguageSwitch } from "@/components/shared/language-switch";
 import { Logo } from "@/components/shared/logo";
 import { ScrollLink } from "@/components/shared/scroll-link";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
-import type { Locale, NavItem } from "@/i18n/content";
+import type { Locale, NavItem, UiLabels } from "@/i18n/types";
 
 type HeaderProps = {
   locale: Locale;
   nav: NavItem[];
   ctaLabel: string;
+  contactHref: string;
+  switchLabel: string;
+  ui: UiLabels;
 };
 
-export function Header({ locale, nav, ctaLabel }: HeaderProps) {
+export function Header({ locale, nav, ctaLabel, contactHref, switchLabel, ui }: HeaderProps) {
   const [open, setOpen] = React.useState(false);
   const [activeHref, setActiveHref] = React.useState("");
   const menuButtonRef = React.useRef<HTMLButtonElement>(null);
   const mobileNavigationRef = React.useRef<HTMLDivElement>(null);
-  const contactHref = nav[nav.length - 1]?.href ?? "#contact";
-  const labels =
-    locale === "mk"
-      ? {
-          primaryNavigation: "Главна навигација",
-          mobileNavigation: "Мобилна навигација",
-          openNavigation: "Отвори навигација",
-          closeNavigation: "Затвори навигација",
-        }
-      : {
-          primaryNavigation: "Primary navigation",
-          mobileNavigation: "Mobile navigation",
-          openNavigation: "Open navigation",
-          closeNavigation: "Close navigation",
-        };
+  const labels = ui.navigation;
+  const languageSwitch = (
+    <LanguageSwitch
+      locale={locale}
+      activeHref={activeHref}
+      label={switchLabel}
+      accessibleLabel={ui.languageSwitch}
+    />
+  );
+  const themeToggle = <ThemeToggle labels={ui.theme} />;
 
   React.useEffect(() => {
     if (!open) return;
 
-    const firstLink = mobileNavigationRef.current?.querySelector<HTMLButtonElement>("nav button");
+    const firstLink = mobileNavigationRef.current?.querySelector<HTMLAnchorElement>("nav a");
     firstLink?.focus();
 
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -112,9 +110,9 @@ export function Header({ locale, nav, ctaLabel }: HeaderProps) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-3xl border border-border/80 bg-background/88 px-3 py-3 shadow-sm backdrop-blur-xl sm:px-5">
-        <Logo locale={locale} />
+        <Logo locale={locale} roleLabel={ui.roleLabel} />
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label={labels.primaryNavigation}>
+        <nav className="hidden items-center gap-1 lg:flex" aria-label={labels.primary}>
           {nav.map((item) => (
             <ScrollLink
               key={item.href}
@@ -132,26 +130,26 @@ export function Header({ locale, nav, ctaLabel }: HeaderProps) {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <LanguageSwitch locale={locale} activeHref={activeHref} />
-          <ThemeToggle locale={locale} />
+          {languageSwitch}
+          {themeToggle}
           <ScrollLink
             href={contactHref}
-            className="inline-flex h-10 items-center justify-center rounded-full bg-blue-600 px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:bg-blue-500 dark:text-white dark:hover:bg-blue-400"
+            className={buttonVariants({ variant: "brand", className: "h-10 rounded-full px-5" })}
           >
             {ctaLabel}
           </ScrollLink>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <LanguageSwitch locale={locale} activeHref={activeHref} />
-          <ThemeToggle locale={locale} />
+          {languageSwitch}
+          {themeToggle}
           <Button
             ref={menuButtonRef}
             type="button"
             variant="outline"
             size="icon"
             className="size-10 rounded-full"
-            aria-label={open ? labels.closeNavigation : labels.openNavigation}
+            aria-label={open ? labels.close : labels.open}
             aria-expanded={open}
             aria-controls="mobile-navigation"
             onClick={() => setOpen((value) => !value)}
@@ -167,7 +165,7 @@ export function Header({ locale, nav, ctaLabel }: HeaderProps) {
           id="mobile-navigation"
           className="mx-auto mt-2 max-w-7xl rounded-3xl border border-border bg-background/95 p-3 shadow-lg backdrop-blur-xl lg:hidden"
         >
-          <nav className="grid gap-1" aria-label={labels.mobileNavigation}>
+          <nav className="grid gap-1" aria-label={labels.mobile}>
             {nav.map((item) => (
               <ScrollLink
                 key={item.href}
@@ -186,7 +184,7 @@ export function Header({ locale, nav, ctaLabel }: HeaderProps) {
           </nav>
           <ScrollLink
             href={contactHref}
-            className="mt-3 inline-flex h-11 w-full items-center justify-center rounded-2xl bg-blue-600 px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:bg-blue-500 dark:hover:bg-blue-400"
+            className={buttonVariants({ variant: "brand", className: "mt-3 h-11 w-full rounded-2xl px-5" })}
             onClick={() => setOpen(false)}
           >
             {ctaLabel}

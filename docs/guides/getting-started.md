@@ -52,7 +52,8 @@ The exported site is written to `out/` and uses `/portfolio` as its base path.
 ## Common Locations
 
 - canonical portfolio data: `src/data/portfolio-data.json`
-- localized UI content: `src/i18n/content.ts`
+- localized UI content: `src/i18n/en.ts`, `src/i18n/mk.ts`
+- locale config and section IDs: `src/i18n/locale-config.ts`
 - content types: `src/i18n/types.ts`
 - project visuals: `src/data/project-visuals.ts`
 - shared site settings: `src/config/site.ts`

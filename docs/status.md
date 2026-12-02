@@ -115,6 +115,21 @@ This is the authoritative work list. Update it as part of every implementation p
 
 See [project-hub.md](project-hub.md). No Project Hub implementation starts before this checkpoint is completed.
 
+## Code Structure Refactor
+
+- [x] Move hardcoded EN/MK interface labels from components into the localized content (`ui`, section labels, case-study labels).
+- [x] Add a brand variant to `Button` and replace the repeated blue button classes.
+- [x] Extract a shared `Section` wrapper for the repeated section layout and heading IDs.
+- [x] Build page metadata from one function instead of separate English and Macedonian page files.
+- [x] Derive navigation from the locale section IDs.
+- [x] Remove unused fields and components (the document-language component stays: it keeps `lang` in sync on client-side language switches).
+- [x] Derive hardcoded facts (years, start year, headline, location shared with the CV) from canonical data.
+- [x] Split `content.ts` into locale copy, locale config, and data selectors.
+- [x] Make `visualId` required in project data.
+- [x] Stop writing duplicate CV copies to `output/pdf/` and remove the tracked copies.
+- [ ] Decide whether `assets/profile.png` (original portrait source) stays in the repository.
+- [x] Make `ScrollLink` a real anchor (no URL fragment with JavaScript), rename `project-details` to `project-case-study-dialog`, move `portfolio-page` to `layout/` and `theme-provider` to `providers/`, and derive the sitemap from the locale list.
+
 ## Deferred
 
 - browser-based admin/editor
