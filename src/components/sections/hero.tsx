@@ -13,7 +13,6 @@ import { assetPath } from "@/lib/asset-path";
 export function Hero({ content }: { content: SiteContent }) {
   const sectionIds = localeConfig[content.locale].sectionIds;
   const projectsHref = `#${sectionIds.projects}`;
-  const contactHref = `#${sectionIds.contact}`;
   const emailAddress = content.social.email.replace("mailto:", "");
   const sectionId = sectionIds.home;
   const headingId = `${sectionId}-heading`;
@@ -62,30 +61,6 @@ export function Hero({ content }: { content: SiteContent }) {
               {content.hero.primaryCta}
               <ArrowUpRight className="ml-2 size-4" />
             </ScrollLink>
-            <ScrollLink
-              href={contactHref}
-              className={buttonVariants({
-                size: "lg",
-                variant: "outline",
-                className:
-                  "h-11 rounded-full px-7 font-bold dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10",
-              })}
-            >
-              {content.hero.secondaryCta}
-            </ScrollLink>
-            <a
-              href={assetPath(siteConfig.paths.atsCv[content.locale])}
-              download={content.hero.atsCvDownloadName}
-              className={buttonVariants({
-                size: "lg",
-                variant: "outline",
-                className:
-                  "h-11 rounded-full border-zinc-300 bg-white px-7 font-bold text-zinc-950 shadow-sm hover:bg-zinc-100 dark:border-white/15 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200",
-              })}
-            >
-              {content.hero.atsCvCta}
-              <Download className="ml-2 size-4" />
-            </a>
             <a
               href={assetPath(siteConfig.paths.cv[content.locale])}
               download={content.hero.cvDownloadName}
@@ -100,6 +75,18 @@ export function Hero({ content }: { content: SiteContent }) {
               <Download className="ml-2 size-4" />
             </a>
           </div>
+
+          <p className="text-sm text-muted-foreground">
+            {content.hero.atsCvHint}{" "}
+            <a
+              href={assetPath(siteConfig.paths.atsCv[content.locale])}
+              download={content.hero.atsCvDownloadName}
+              className="inline-flex items-center gap-1 rounded-sm font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:text-blue-300 dark:hover:text-blue-200"
+            >
+              {content.hero.atsCvCta}
+              <Download className="size-3.5" aria-hidden="true" />
+            </a>
+          </p>
 
           <div className="grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
             {content.hero.stats.map((stat) => (

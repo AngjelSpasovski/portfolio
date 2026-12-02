@@ -75,6 +75,7 @@ export type SiteContent = {
     secondaryCta: string;
     cvCta: string;
     atsCvCta: string;
+    atsCvHint: string;
     cvDownloadName: string;
     atsCvDownloadName: string;
     stats: { value: string; label: string }[];

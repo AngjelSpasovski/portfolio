@@ -21,7 +21,7 @@ function getThemeSnapshot(): Theme {
     return stored;
   }
 
-  return "dark";
+  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 
 function subscribeToThemeChanges(callback: () => void) {
@@ -48,7 +48,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   React.useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
-    window.localStorage.setItem("portfolio-theme", theme);
   }, [theme]);
 
   const value = React.useMemo<ThemeContextValue>(

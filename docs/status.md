@@ -30,6 +30,11 @@ This is the authoritative work list. Update it as part of every implementation p
 - [x] Derive the certification count from the canonical certification inventory.
 - [x] Add DB Store as a part-time Work History entry and derive the six-company count from canonical experience data.
 - [x] Remove the stale project note about being ready for more live projects.
+- [x] Describe DB Store consistently as a client B2B real-estate platform (part-time role with an equity share, 2025 - Present, 200+ users) across profile, experience, and project data.
+- [x] Rewrite Opera MES experience and case-study content around confirmed modules, analytics, internal tooling, and Angular upgrades (owner-confirmed, including DevExpress).
+- [x] Refresh the skill groups around current, evidenced technologies and remove non-technology tags from experience and Opera MES data.
+- [x] Position the hero as Senior Frontend Engineer and derive stronger stats (years on Opera MES, DB Store users, live projects) from canonical data.
+- [x] Simplify hero actions to View work and the designed CV, with the ATS CV as an explained secondary link.
 
 ## Phase 2 - Routes, Localization, And Metadata
 
@@ -75,6 +80,15 @@ This is the authoritative work list. Update it as part of every implementation p
 - [x] Add Escape, focus management, and return focus to the mobile menu.
 - [x] Prevent theme flash when a stored light preference is restored.
 - [x] Load the declared fonts consistently or use an intentional system stack.
+- [x] Self-host Inter (Latin and Cyrillic) through `next/font` so typography matches across Windows, macOS, and mobile.
+- [x] Follow the device light or dark preference until the visitor picks a theme; only an explicit toggle is stored.
+- [x] Merge button variant classes with tailwind-merge so per-button colors and borders apply in the light theme.
+- [x] Add full education details and English level (C2), and regenerate the designed and ATS CVs in English and Macedonian from the updated canonical data.
+- [x] Rewrite section subtitles, the About and Contact copy, and the Portfolio and DentCare descriptions in plain language; replace English phrases in Macedonian texts.
+- [x] Make project previews larger: full-width main screenshot with two thumbnails below, logo moved into the browser bar, and less image dimming.
+- [x] Blur package prices, per-credit prices, and the signed-in email in the DB Store dashboard screenshot.
+- [x] Blur all Opera MES preview images and the whole DB Store dashboard preview, both in the image files and in the card.
+- [x] Add a clickable QR code to the portfolio (per language) under the photo in the designed CV, add the portfolio link to the ATS CV, and translate the remaining English employment labels in Macedonian.
 - [x] Add focused tests for routes, locale switching, data validation, and navigation state.
 - [x] Run lint and tests explicitly in CI before the production build.
 - [x] Verify the static export with Playwright before deployment.

@@ -125,39 +125,29 @@ function ProjectVisualPreview({ visual }: { visual: ProjectVisual }) {
 
   return (
     <div
-      className={`m-4 mb-0 rounded-2xl border border-slate-200 bg-gradient-to-br ${shellTone} p-4 text-slate-950 dark:border-white/10 dark:text-white sm:m-5 sm:mb-0 sm:rounded-3xl sm:p-5`}
+      className={`m-3 mb-0 rounded-2xl border border-slate-200 bg-gradient-to-br ${shellTone} p-3 text-slate-950 dark:border-white/10 dark:text-white sm:m-4 sm:mb-0 sm:rounded-3xl sm:p-4`}
       data-project-preview
     >
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white/80 shadow-xl dark:border-white/10 dark:bg-white/[0.06] dark:shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-white/10">
-          <div className="flex gap-1.5">
-            <span className="size-2.5 rounded-full bg-red-300" />
-            <span className="size-2.5 rounded-full bg-amber-300" />
-            <span className="size-2.5 rounded-full bg-emerald-300" />
+        <div className="flex items-center justify-between border-b border-slate-200 gap-3 px-3 py-2.5 dark:border-white/10 sm:px-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="hidden gap-1.5 sm:flex">
+              <span className="size-2.5 rounded-full bg-red-300" />
+              <span className="size-2.5 rounded-full bg-amber-300" />
+              <span className="size-2.5 rounded-full bg-emerald-300" />
+            </div>
+            <ProjectLogo logo={visual.logo} />
           </div>
-          <span className="max-w-[68%] truncate rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold text-slate-500 dark:bg-white/10 dark:text-white/60 sm:text-xs">
+          <span className="min-w-0 max-w-[68%] truncate rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold text-slate-500 dark:bg-white/10 dark:text-white/60 sm:text-xs">
             {visual.chromeLabel}
           </span>
         </div>
-        <div className="grid grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-3 p-3 sm:gap-4 sm:p-4">
-          <div className="flex min-w-0 flex-col justify-between gap-3 sm:gap-4">
-            <div className="grid h-24 place-items-center rounded-2xl border border-slate-200 bg-white p-3 dark:border-white/10 dark:bg-white/[0.04] sm:h-32 sm:p-4">
-              <ProjectLogo logo={visual.logo} />
-            </div>
-            <div className="min-h-10 min-w-0">
-              <p className="truncate text-xs font-black sm:text-sm">{visual.title}</p>
-              <p className="line-clamp-2 text-[10px] font-bold leading-4 text-slate-500 dark:text-white/45 sm:text-xs">
-                {visual.type}
-              </p>
-            </div>
-          </div>
-          <div className="grid gap-3">
-            <PreviewImage image={visual.main} large />
-            <div className="grid grid-cols-2 gap-3">
-              {visual.thumbnails.map((image) => (
-                <PreviewImage key={image.src} image={image} />
-              ))}
-            </div>
+        <div className="grid gap-2 p-2 sm:gap-3 sm:p-3">
+          <PreviewImage image={visual.main} large />
+          <div className="grid grid-cols-2 gap-2 sm:gap-3">
+            {visual.thumbnails.map((image) => (
+              <PreviewImage key={image.src} image={image} />
+            ))}
           </div>
         </div>
       </div>
@@ -166,8 +156,7 @@ function ProjectVisualPreview({ visual }: { visual: ProjectVisual }) {
 }
 
 function ProjectLogo({ logo }: { logo: ProjectVisual["logo"] }) {
-  const className =
-    "mx-auto h-20 w-full object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.2)] sm:h-24";
+  const className = "h-6 w-auto max-w-28 shrink-0 object-contain sm:h-7";
 
   return (
     <>
@@ -194,9 +183,10 @@ function ProjectLogo({ logo }: { logo: ProjectVisual["logo"] }) {
 
 function PreviewImage({ image, large = false }: { image: ProjectVisualImage; large?: boolean }) {
   const frameClass = large
-    ? "relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-black"
-    : "relative aspect-video overflow-hidden rounded-xl border border-white/10 bg-black";
+    ? "relative aspect-[16/9] overflow-hidden rounded-xl border border-slate-200 bg-black dark:border-white/10"
+    : "relative aspect-[16/8] overflow-hidden rounded-lg border border-slate-200 bg-black dark:border-white/10";
   const imageClass = "h-full w-full";
+  const privateClass = large ? "scale-105 opacity-80 blur-[5px]" : "scale-110 opacity-80 blur-[3px]";
   const labelClass = large
     ? "absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-bold text-white/75 backdrop-blur"
     : "absolute bottom-2 left-2 rounded-full bg-black/55 px-2 py-1 text-[10px] font-bold text-white/75 backdrop-blur";
@@ -208,9 +198,9 @@ function PreviewImage({ image, large = false }: { image: ProjectVisualImage; lar
         alt={image.alt}
         width={large ? 1400 : 700}
         height={large ? 700 : 360}
-        className={`${imageClass} object-cover object-top ${image.private ? "opacity-70 blur-[1px]" : "opacity-85"}`}
+        className={`${imageClass} object-cover object-top ${image.private ? privateClass : ""}`}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent via-30% to-transparent" />
       <p className={labelClass}>{image.label}</p>
     </div>
   );

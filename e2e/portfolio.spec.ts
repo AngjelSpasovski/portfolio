@@ -348,7 +348,7 @@ test("canonical experience derives six companies and includes the DB Store part-
   expect(dbStoreRole).toMatchObject({
     company: "DB Store",
     current: true,
-    employmentType: { en: "Part-time", mk: "Part-time" },
+    employmentType: { en: "Part-time", mk: "Скратено работно време" },
     period: { en: "2025 - Present", mk: "2025 - Сега" },
   });
 });
@@ -389,7 +389,7 @@ for (const width of [390, 1440]) {
     await expect(
       page.locator("#proekti").getByText("Личен проект", { exact: true }).first(),
     ).toBeVisible();
-    await expect(page.locator("#proekti").getByText("Клиентски проект", { exact: true })).toBeAttached();
+    await expect(page.locator("#proekti").getByText("Клиентски проект", { exact: true })).toHaveCount(2);
     await page.getByRole("button", { name: "Врати се на почеток", exact: true }).click();
     await expect(page.locator("#pochetok")).toBeInViewport();
     await expect(page).toHaveURL(/\/mk\/$/);

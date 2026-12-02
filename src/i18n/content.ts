@@ -43,20 +43,27 @@ const skillIcons = {
 function getStats(locale: Locale) {
   const years = new Date().getUTCFullYear() - portfolioData.profile.careerStartYear;
   const experienceValue = `${Math.max(10, Math.floor(years / 10) * 10)}+`;
-  const companiesValue = String(new Set(portfolioData.experience.map((item) => item.company)).size);
+  const operaMes = portfolioData.projects.find((project) => project.id === "opera-mes");
+  const operaMesStartYear = Number(operaMes?.period.en.match(/\d{4}/)?.[0]);
+  const operaMesValue = String(new Date().getUTCFullYear() - operaMesStartYear);
+  const dbStoreUsersValue =
+    portfolioData.projects.find((project) => project.id === "dbstore")?.activeUsers ?? "";
+  const liveProjectsValue = String(
+    portfolioData.projects.filter((project) => project.status === "published" && project.links.live).length,
+  );
 
   return locale === "mk"
     ? [
         { value: experienceValue, label: "Години искуство" },
-        { value: companiesValue, label: "Компании" },
-        { value: String(portfolioData.certifications.length), label: "Сертификати" },
-        { value: portfolioData.profile.locationCode, label: "Локација" },
+        { value: operaMesValue, label: "Години на Opera MES" },
+        { value: dbStoreUsersValue, label: "Корисници на DB Store" },
+        { value: liveProjectsValue, label: "Проекти во живо" },
       ]
     : [
         { value: experienceValue, label: "Years experience" },
-        { value: companiesValue, label: "Companies" },
-        { value: String(portfolioData.certifications.length), label: "Certificates" },
-        { value: portfolioData.profile.locationCode, label: "Based in" },
+        { value: operaMesValue, label: "Years on Opera MES" },
+        { value: dbStoreUsersValue, label: "DB Store users" },
+        { value: liveProjectsValue, label: "Live projects" },
       ];
 }
 
@@ -143,16 +150,17 @@ export const content: Record<Locale, SiteContent> = {
       { label: "Contact", href: "#contact" },
     ],
     hero: {
-      badge: "Software Engineer",
-      eyebrow: "Frontend engineering for practical enterprise products",
+      badge: "Senior Frontend Engineer",
+      eyebrow: "Angular · data-heavy enterprise applications",
       title: "Angjel",
       highlight: "Spasovski",
       description:
-        "Software Engineer with 10+ years of experience in web application development, frontend engineering, enterprise software products, and reliable user interfaces for complex business workflows.",
+        "Frontend engineer with 10+ years of experience building data-heavy enterprise applications in Angular: production analytics, dashboards, configurable interfaces, and the internal tooling behind them.",
       primaryCta: "View work",
       secondaryCta: "Get in touch",
       cvCta: "CV in English",
       atsCvCta: "ATS CV in English",
+      atsCvHint: "Applying through an applicant tracking system? Use the plain version without a photo:",
       cvDownloadName: "angjel-spasovski-cv-en.pdf",
       atsCvDownloadName: "angjel-spasovski-ats-cv-en.pdf",
       stats: getStats("en"),
@@ -162,34 +170,34 @@ export const content: Record<Locale, SiteContent> = {
       title: "Reliable frontend work for complex products.",
       paragraphs: [
         ...portfolioData.profile.summary.en,
-        "Earlier in my career I gained experience in IT administration, scripting, network maintenance, and web platform support, which gives me a broader view when building practical software.",
+        "Along the way I also worked as an IT administrator, looking after infrastructure, networks, and user support. It taught me how software holds up once people depend on it every day.",
       ],
       facts: [
         { label: "Current role", value: "Software Engineer @ CYBERTEC", icon: BriefcaseBusiness },
         { label: "Location", value: "Skopje, Macedonia", icon: MapPin },
-        { label: "Education", value: "BSc Computer Science, UKIM", icon: GraduationCap },
-        { label: "Languages", value: "English, Macedonian", icon: Languages },
+        { label: "Education", value: "BSc Computer Science, UKIM (2010-2014)", icon: GraduationCap },
+        { label: "Languages", value: "English (C2), Macedonian", icon: Languages },
       ],
     },
     experience: {
       tag: "02 / Experience",
       title: "Work history",
       subtitle:
-        "A decade-long path across software engineering, frontend development, IT administration, and design.",
+        "Frontend work on long-running enterprise products since 2015, with a stint in IT administration.",
       items: getExperience("en"),
     },
     skills: {
       tag: "03 / Skills",
       title: "Technical stack",
       subtitle:
-        "Core technologies, product areas, and tools from long-running enterprise web applications.",
+        "Technologies and tools I work with, grouped by area.",
       groups: getSkills("en"),
     },
     projects: {
       tag: "04 / Projects",
       title: "Selected work",
       subtitle:
-        "Public and private product work. Private enterprise products are described without repository links.",
+        "Live products and enterprise work. Private products are shown without links to the code.",
       items: getProjects("en"),
     },
     certifications: {
@@ -204,8 +212,8 @@ export const content: Record<Locale, SiteContent> = {
     },
     contact: {
       tag: "06 / Contact",
-      title: "Let us talk about practical software.",
-      text: "Open to meaningful software engineering conversations, frontend work, enterprise product improvements, and practical web application projects.",
+      title: "Have a frontend role or project in mind?",
+      text: "I'm open to frontend and software engineering roles, especially Angular work on data-heavy products. Email is the fastest way to reach me.",
       emailLabel: "Email",
       githubLabel: "GitHub",
       linkedinLabel: "LinkedIn",
@@ -228,16 +236,17 @@ export const content: Record<Locale, SiteContent> = {
       { label: "Контакт", href: "#kontakt" },
     ],
     hero: {
-      badge: "Софтверски инженер",
-      eyebrow: "Frontend инженеринг за практични enterprise решенија",
+      badge: "Senior Frontend Engineer",
+      eyebrow: "Angular · enterprise апликации со многу податоци",
       title: "Анѓел",
       highlight: "Спасовски",
       description:
-        "Софтверски инженер со 10+ години искуство во развој на веб-апликации, frontend инженеринг, enterprise производи и стабилни кориснички интерфејси за сложени деловни процеси.",
+        "Frontend инженер со 10+ години искуство во градење enterprise апликации со многу податоци во Angular: анализа на производство, контролни табли, прилагодливи интерфејси и внатрешните алатки зад нив.",
       primaryCta: "Види проекти",
       secondaryCta: "Контакт",
       cvCta: "CV на македонски",
       atsCvCta: "ATS CV на македонски",
+      atsCvHint: "Аплицирате преку систем за следење кандидати? Користете ја едноставната верзија без фотографија:",
       cvDownloadName: "angjel-spasovski-cv-mk.pdf",
       atsCvDownloadName: "angjel-spasovski-ats-cv-mk.pdf",
       stats: getStats("mk"),
@@ -247,40 +256,40 @@ export const content: Record<Locale, SiteContent> = {
       title: "Стабилен frontend за сложени деловни производи.",
       paragraphs: [
         ...portfolioData.profile.summary.mk,
-        "Претходно стекнав искуство и во IT администрација, scripting, network maintenance и web platform support, што ми дава поширока перспектива кога градам практични software решенија.",
+        "Во меѓувреме работев и како IT администратор, грижејќи се за инфраструктурата, мрежата и поддршката на корисниците. Тоа ме научи како се однесува софтверот кога луѓето секојдневно зависат од него.",
       ],
       facts: [
         { label: "Моментална улога", value: "Software Engineer @ CYBERTEC", icon: BriefcaseBusiness },
         { label: "Локација", value: "Скопје, Македонија", icon: MapPin },
-        { label: "Образование", value: "BSc Computer Science, УКИМ", icon: GraduationCap },
-        { label: "Јазици", value: "Англиски, Македонски", icon: Languages },
+        { label: "Образование", value: "BSc Computer Science, УКИМ (2010-2014)", icon: GraduationCap },
+        { label: "Јазици", value: "Англиски (C2), Македонски", icon: Languages },
       ],
     },
     experience: {
       tag: "02 / Искуство",
       title: "Работно искуство",
       subtitle:
-        "Професионален пат низ software engineering, frontend development, IT администрација и product design.",
+        "Frontend работа на долгорочни enterprise производи од 2015 година, со период во IT администрација.",
       items: getExperience("mk"),
     },
     skills: {
       tag: "03 / Вештини",
       title: "Технички стек",
       subtitle:
-        "Технологии, product области и алатки користени во долгорочни enterprise web апликации.",
+        "Технологии и алатки со кои работам, групирани по област.",
       groups: getSkills("mk"),
     },
     projects: {
       tag: "04 / Проекти",
       title: "Избрана работа",
       subtitle:
-        "Јавни и приватни примери од мојата работа на софтверски производи. Приватните enterprise производи се прикажани без repository линкови.",
+        "Производи во живо и enterprise работа. Приватните производи се прикажани без линк до кодот.",
       items: getProjects("mk"),
     },
     certifications: {
       tag: "05 / Сертификати",
       title: "Сертификати",
-      subtitle: "Избрани сертификати од frontend development, AI tooling и основи на networking.",
+      subtitle: "Избрани сертификати за frontend развој, AI алатки и основи на мрежи.",
       courseLabel: "Види курс",
       credentialLabel: "Види сертификат",
       showAllLabel: "Види ги сите сертификати",
@@ -289,8 +298,8 @@ export const content: Record<Locale, SiteContent> = {
     },
     contact: {
       tag: "06 / Контакт",
-      title: "Да зборуваме за практичен софтвер.",
-      text: "Отворен сум за разговори за software engineering, frontend работа, подобрување на enterprise производи и практични web application проекти.",
+      title: "Имате frontend улога или проект на ум?",
+      text: "Отворен сум за frontend улоги и развој на софтвер, особено Angular на производи со многу податоци. Најбрзо ќе ме добиете преку е-пошта.",
       emailLabel: "Е-пошта",
       githubLabel: "GitHub",
       linkedinLabel: "LinkedIn",

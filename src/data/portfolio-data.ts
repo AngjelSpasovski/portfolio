@@ -36,6 +36,9 @@ type ProjectRecord = {
   featured: boolean;
   sortOrder: number;
   title: string;
+  activeUsers?: string;
+  /** Set to false when the project is already covered in the CV experience section. */
+  includeInCvProjects?: boolean;
   type: LocalizedText;
   period: LocalizedText;
   company: LocalizedText;

@@ -8,7 +8,7 @@ export function Contact({ content }: { content: SiteContent }) {
   const id = localeConfig[content.locale].sectionIds.contact;
   const headingId = `${id}-heading`;
   const emailAddress = content.social.email.replace("mailto:", "");
-  const directEmailLabel = content.locale === "mk" ? "Директен email" : "Direct email";
+  const directEmailLabel = content.locale === "mk" ? "Директна е-пошта" : "Direct email";
 
   return (
     <section id={id} aria-labelledby={headingId} className="px-5 py-20 sm:py-28">

@@ -49,6 +49,7 @@ export function getProjectVisuals(locale: Locale): Record<ProjectVisualId, Proje
           src: "/images/projects/dbstore/dashboard.webp",
           alt: locale === "mk" ? "Преглед на контролната табла на DBStore" : "DBStore dashboard preview",
           label: locale === "mk" ? "Контролна табла" : "Dashboard",
+          private: true,
         },
       ],
       tone: "blue",

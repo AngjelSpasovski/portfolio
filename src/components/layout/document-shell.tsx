@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import Script from "next/script";
 import "@/app/globals.css";
 
@@ -6,6 +7,12 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { siteConfig } from "@/config/site";
 import { assetPath } from "@/lib/asset-path";
+
+const inter = Inter({
+  subsets: ["latin", "cyrillic"],
+  display: "swap",
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.baseUrl),
@@ -50,12 +57,17 @@ export default function DocumentShell({
   locale?: "en" | "mk";
 }>) {
   return (
-    <html lang={locale} className="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={`dark ${inter.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         {/* Shared document shell is rendered only by root layouts. */}
         {/* eslint-disable-next-line @next/next/no-before-interactive-script-outside-document */}
         <Script id="portfolio-theme" strategy="beforeInteractive">
-          {`try{if(localStorage.getItem("portfolio-theme")==="light"){document.documentElement.classList.remove("dark")}}catch{}`}
+          {`try{var t=localStorage.getItem("portfolio-theme");if(t==="light"||(t!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.classList.remove("dark")}}catch{}`}
         </Script>
         <ThemeProvider>
           <TooltipProvider>{children}</TooltipProvider>

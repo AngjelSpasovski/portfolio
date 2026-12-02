@@ -4,12 +4,12 @@
     "locationCode": "MK",
     "summary": {
       "en": [
-        "Current work spans two active products: Opera MES, a Manufacturing Execution System for manufacturing operations, and DB Store, a part-time B2B web product. Across both, I contribute to frontend development, software design, product maintenance, data-heavy workflows, API integrations, usability, performance, reliability, and production support.",
-        "Previous product work includes ArkCase and Move One, with hands-on experience in JavaScript interfaces, CSS, forms, modals, UI maintenance, bug fixing, and long-running enterprise applications."
+        "I currently work on two active products: Opera MES, a Manufacturing Execution System I have helped build since 2018, and DB Store, a B2B real-estate platform with 200+ users, where I work part-time and hold an equity share.",
+        "Earlier, I worked on ArkCase at Armedia and Move One at Vorteks ED, building and maintaining JavaScript interfaces for long-running enterprise products."
       ],
       "mk": [
-        "Мојата тековна работа опфаќа два активни производи: Opera MES, Manufacturing Execution System за производствени операции, и DB Store, part-time B2B веб-производ. Во двата придонесувам во frontend development, software design, product maintenance, data-heavy workflows, API integrations, употребливост, перформанси, стабилност и production support.",
-        "Претходната работа на производи ги опфаќа ArkCase и Move One, со практично искуство во JavaScript интерфејси, CSS, форми, модали, UI maintenance, bug fixing и долгорочни enterprise апликации."
+        "Моментално работам на два активни производи: Opera MES, Manufacturing Execution System на кој работам од 2018, и DB Store, B2B платформа за недвижности со над 200 корисници, каде што работам со скратено работно време и имам удел во бизнисот.",
+        "Претходно работев на ArkCase во Armedia и на Move One во Vorteks ED, каде што градев и одржував JavaScript интерфејси за долгорочни enterprise производи."
       ]
     }
   },
@@ -22,24 +22,24 @@
       "period": { "en": "Jun 2024 - Present", "mk": "Јуни 2024 - Сега" },
       "location": { "en": "Hybrid", "mk": "Хибридно" },
       "summary": {
-        "en": "Continuing development of Opera MES after OPEN DATA was acquired by CYBERTEC, with broader engineering focus across frontend development, software design, system improvements, product maintenance, usability, performance, and reliability.",
-        "mk": "Продолжувам со развој на Opera MES по аквизицијата на OPEN DATA од CYBERTEC, со поширок engineering фокус на frontend development, software design, системски подобрувања, product maintenance, употребливост, перформанси и стабилност."
+        "en": "Continue developing Opera MES after CYBERTEC acquired OPEN DATA. Took part in upgrading the frontend from Angular 11 to 17, integrated a chart-analysis module directly into the application's DevExpress data grids, built a system for creating the JSON configuration files the application runs on, and extend the Plotly.js dashboards and analyses across the production and analytics modules.",
+        "mk": "Продолжувам со развојот на Opera MES откако CYBERTEC ја презеде OPEN DATA. Учествував во надградбата на frontend-от од Angular 11 на 17, интегрирав модул за анализа со графикони директно во DevExpress табелите на апликацијата, изградив систем за креирање на JSON конфигурациските фајлови потребни на апликацијата и ги проширувам Plotly.js контролни табли и анализите низ производствените и аналитичките модули."
       },
-      "tags": ["Web Engineering", "Software Design", "Enterprise Product", "Maintainability", "TypeScript", "Angular 11", "Angular 17", "AG Grid", "DevExpress", "Plotly.js", "D3.js", "REST APIs"]
+      "tags": ["TypeScript", "Angular 11", "Angular 17", "AG Grid", "DevExpress", "Plotly.js", "D3.js", "REST APIs"]
     },
     {
       "id": "dbstore-software-engineer",
-      "role": { "en": "Software Engineer", "mk": "Software Engineer" },
+      "role": { "en": "Software Engineer & Partner", "mk": "Software Engineer & Partner" },
       "company": "DB Store",
       "current": true,
-      "employmentType": { "en": "Part-time", "mk": "Part-time" },
+      "employmentType": { "en": "Part-time", "mk": "Скратено работно време" },
       "period": { "en": "2025 - Present", "mk": "2025 - Сега" },
-      "location": { "en": "Remote", "mk": "Remote" },
+      "location": { "en": "Remote", "mk": "Од далечина" },
       "summary": {
-        "en": "Part-time development and ongoing maintenance of DB Store, including frontend improvements, dashboards, data grids, API integrations, bug fixing, performance, reliability, and production support.",
-        "mk": "Part-time развој и континуирано одржување на DB Store, вклучувајќи frontend подобрувања, dashboards, data grids, API integrations, bug fixing, перформанси, стабилност и production support."
+        "en": "Lead frontend development of DB Store, a B2B real-estate platform live in production with 200+ users and growing daily. Built search and request workflows, credits and billing through Stripe Checkout, admin dashboards with AG Grid and Plotly, and PDF generation. Hold an equity share in the business and take part in product decisions.",
+        "mk": "Го водам frontend развојот на DB Store, B2B платформа за недвижности што е во продукција и има над 200 корисници, со бројка што расте секојдневно. Изградив пребарување и барања, кредити и наплата преку Stripe Checkout, административни контролни табли со AG Grid и Plotly и генерирање PDF документи. Имам удел во бизнисот и учествувам во одлуките за производот."
       },
-      "tags": ["Angular 20", "TypeScript 5", "RxJS", "Firebase", "AG Grid", "Plotly.js", "REST APIs", "EmailJS", "jsPDF", "PDF.js", "Stripe Checkout integration"]
+      "tags": ["Angular 20", "TypeScript 5", "RxJS", "Firebase", "AG Grid", "Plotly.js", "REST APIs", "EmailJS", "jsPDF", "PDF.js", "Stripe Checkout"]
     },
     {
       "id": "open-data-frontend-developer",
@@ -49,10 +49,10 @@
       "period": { "en": "Jun 2018 - Jun 2024", "mk": "Јуни 2018 - Јуни 2024" },
       "location": { "en": "Skopje, Macedonia", "mk": "Скопје, Македонија" },
       "summary": {
-        "en": "Worked on Opera MES, building and maintaining web-based user interfaces for complex production workflows, with emphasis on usability, reliability, and long-term maintainability.",
-        "mk": "Работа на Opera MES: градење и одржување web-based UI за сложени производствени процеси, со фокус на употребливост, стабилност и долгорочна maintainability."
+        "en": "Built and maintained the Opera MES frontend across its core modules (Production, Materials, Quality, Maintenance) and analytics modules (Plants, Departments, Work Centers, Machines, Operators, Products, Orders, Lots, Energy Management). Reorganized the widget and chart-analysis layer with Plotly.js, built analytics dashboards, created new themes with a palette system for the UI and analyses, and took part in the upgrade from Angular 7 to 11.",
+        "mk": "Го градев и одржував frontend-от на Opera MES низ главните модули (Production, Materials, Quality, Maintenance) и аналитичките модули (Plants, Departments, Work Centers, Machines, Operators, Products, Orders, Lots, Energy Management). Ги преорганизирав виџетите и анализите со графикони во Plotly.js, изработив контролни табли со анализи, креирав нови теми со систем за палети на бои за интерфејсот и анализите и учествував во надградбата од Angular 7 на 11."
       },
-      "tags": ["JavaScript", "Angular 7", "Angular 11", "Tabulator", "Plotly.js", "D3.js", "REST APIs", "Enterprise Product", "Software Design"]
+      "tags": ["JavaScript", "Angular 7", "Angular 11", "Tabulator", "Plotly.js", "D3.js", "REST APIs"]
     },
     {
       "id": "winner-it-administrator",
@@ -63,7 +63,7 @@
       "location": { "en": "Macedonia", "mk": "Македонија" },
       "summary": {
         "en": "Maintained internal IT infrastructure, network reliability, data collection scripts, web platform operations, and day-to-day technical support for users.",
-        "mk": "Одржување IT инфраструктура, сигурност на мрежа, scripts за собирање податоци, web platform operations и секојдневна техничка поддршка."
+        "mk": "Одржување на внатрешната IT инфраструктура и мрежата, скрипти за собирање податоци, работа на веб-платформите и секојдневна техничка поддршка за корисниците."
       },
       "tags": ["Networking", "IT Support", "Scripting", "Web Platform"]
     },
@@ -76,7 +76,7 @@
       "location": { "en": "Macedonia", "mk": "Македонија" },
       "summary": {
         "en": "Worked on ArkCase, focusing on frontend maintenance, bug fixing, CSS issues, modals, forms, layout consistency, usability, and application stability.",
-        "mk": "Работа на ArkCase, со фокус на frontend maintenance, bug fixing, CSS issues, модали, форми, layout consistency, употребливост и стабилност на апликацијата."
+        "mk": "Работа на ArkCase, со фокус на одржување на frontend-от, поправка на грешки, CSS проблеми, модали, форми, конзистентен изглед, употребливост и стабилност на апликацијата."
       },
       "tags": ["ArkCase", "JavaScript", "AngularJS", "Forms", "CSS"]
     },
@@ -89,7 +89,7 @@
       "location": { "en": "Skopje", "mk": "Скопје" },
       "summary": {
         "en": "Worked on Move One, a transport and relocation management product, contributing to frontend UI development and maintenance with Stylus, jQuery, and Backbone.js.",
-        "mk": "Работа на Move One, производ за transport and relocation management, со frontend UI development и maintenance со Stylus, jQuery и Backbone.js."
+        "mk": "Работа на Move One, производ за управување со транспорт и селидби, со развој и одржување на корисничкиот интерфејс со Stylus, jQuery и Backbone.js."
       },
       "tags": ["Move One", "JavaScript", "CSS", "Stylus", "Backbone.js"]
     }
@@ -100,8 +100,8 @@
       "title": { "en": "Languages & Core", "mk": "Јазици и основа" },
       "icon": "code",
       "items": {
-        "en": ["JavaScript", "TypeScript", "HTML5", "CSS3", "SASS / SCSS", "Web Design"],
-        "mk": ["JavaScript", "TypeScript", "HTML5", "CSS3", "SASS / SCSS", "Web Design"]
+        "en": ["JavaScript", "TypeScript", "HTML5", "CSS3", "SASS / SCSS"],
+        "mk": ["JavaScript", "TypeScript", "HTML5", "CSS3", "SASS / SCSS"]
       }
     },
     {
@@ -109,35 +109,35 @@
       "title": { "en": "Frontend", "mk": "Frontend" },
       "icon": "sparkles",
       "items": {
-        "en": ["AngularJS", "Angular 2+", "Bootstrap", "Responsive Design", "Forms & Modals"],
-        "mk": ["AngularJS", "Angular 2+", "Bootstrap", "Responsive UI", "Форми и модали"]
+        "en": ["Angular (2-20)", "RxJS", "Standalone Components", "AngularJS", "React", "Next.js", "Tailwind CSS", "Bootstrap", "Responsive Design"],
+        "mk": ["Angular (2-20)", "RxJS", "Standalone Components", "AngularJS", "React", "Next.js", "Tailwind CSS", "Bootstrap", "Responsive дизајн"]
       }
     },
     {
       "id": "data-apis",
-      "title": { "en": "Data & APIs", "mk": "Податоци и APIs" },
+      "title": { "en": "Data, Charts & APIs", "mk": "Податоци, графикони и API" },
       "icon": "database",
       "items": {
-        "en": ["REST APIs", "JSON / XML", "Oracle SQL", "D3.js", "Plotly", "DevExpress"],
-        "mk": ["REST APIs", "JSON / XML", "Oracle SQL", "D3.js", "Plotly", "DevExpress"]
+        "en": ["AG Grid", "DevExpress", "Plotly.js", "D3.js", "REST APIs", "JSON / XML", "Oracle SQL"],
+        "mk": ["AG Grid", "DevExpress", "Plotly.js", "D3.js", "REST APIs", "JSON / XML", "Oracle SQL"]
       }
     },
     {
       "id": "engineering",
-      "title": { "en": "Engineering", "mk": "Engineering" },
+      "title": { "en": "Engineering & Testing", "mk": "Инженерство и тестирање" },
       "icon": "cpu",
       "items": {
-        "en": ["Software Design", "Maintainability", "Debugging", "Product Maintenance", "Performance"],
-        "mk": ["Software Design", "Maintainability", "Debugging", "Product Maintenance", "Performance"]
+        "en": ["Software Design", "Angular Upgrades & Migrations", "Theming & Design Systems", "Internationalization (i18n)", "Playwright", "Jasmine / Karma", "Debugging & Performance"],
+        "mk": ["Софтверски дизајн", "Надградби и миграции на Angular", "Теми и дизајн системи", "Интернационализација (i18n)", "Playwright", "Jasmine / Karma", "Дебагирање и перформанси"]
       }
     },
     {
       "id": "tools",
-      "title": { "en": "Tools", "mk": "Алатки" },
+      "title": { "en": "Tools & Platforms", "mk": "Алатки и платформи" },
       "icon": "wrench",
       "items": {
-        "en": ["Git / GitHub", "npm", "Webpack", "CLI", "Figma"],
-        "mk": ["Git / GitHub", "npm", "Webpack", "CLI", "Figma"]
+        "en": ["Git / GitHub", "GitHub Actions", "Firebase", "Stripe Checkout", "npm", "Angular CLI", "Webpack", "Figma"],
+        "mk": ["Git / GitHub", "GitHub Actions", "Firebase", "Stripe Checkout", "npm", "Angular CLI", "Webpack", "Figma"]
       }
     },
     {
@@ -145,8 +145,8 @@
       "title": { "en": "Systems", "mk": "Системи" },
       "icon": "network",
       "items": {
-        "en": ["IT Administration", "Scripting", "Network Maintenance", "Windows Server", "CCNA Foundations"],
-        "mk": ["IT Administration", "Scripting", "Network Maintenance", "Windows Server", "CCNA Foundations"]
+        "en": ["IT Administration", "Networking", "Scripting"],
+        "mk": ["IT администрација", "Мрежи", "Скриптирање"]
       }
     }
   ],
@@ -155,38 +155,40 @@
       "id": "dbstore",
       "status": "published",
       "visibility": "public",
-      "category": "product",
+      "category": "client",
       "current": true,
       "featured": true,
       "sortOrder": 10,
       "title": "DB Store",
-      "type": { "en": "Live project", "mk": "Проект во живо" },
-      "period": { "en": "2026", "mk": "2026" },
-      "company": { "en": "Personal / B2B Product", "mk": "Личен / B2B Проект" },
+      "activeUsers": "200+",
+      "includeInCvProjects": false,
+      "type": { "en": "Live product", "mk": "Производ во живо" },
+      "period": { "en": "2025 - Present", "mk": "2025 - Сега" },
+      "company": { "en": "B2B Real-Estate Platform", "mk": "B2B платформа за недвижности" },
       "summary": {
-        "en": "A live web project used as a public example of frontend delivery, product presentation, and practical implementation quality.",
-        "mk": "Live web project што служи како јавен пример за frontend delivery, product presentation и практичен квалитет на имплементација."
+        "en": "A B2B real-estate platform that connects property supply and demand through structured search and requests. Live in production with 200+ users and growing daily.",
+        "mk": "B2B платформа за недвижности што ги поврзува понудата и побарувачката преку структурирано пребарување и барања. Во продукција е, со над 200 корисници и бројка што расте секојдневно."
       },
       "caseStudy": {
         "context": {
-          "en": "A public B2B product concept for connecting real-estate supply and demand through structured search and request workflows.",
-          "mk": "Јавен B2B product concept за поврзување на понудата и побарувачката на недвижности преку структурирани search и request workflows."
+          "en": "DB Store is a B2B platform where real-estate supply and demand meet through structured search, requests, credits, and billing. I work on it part-time and hold an equity share in the business.",
+          "mk": "DB Store е B2B платформа каде што понудата и побарувачката на недвижности се среќаваат преку структурирано пребарување, барања, кредити и наплата. Работам на неа со скратено работно време и имам удел во бизнисот."
         },
         "role": {
-          "en": "Designed and implemented the frontend product experience and its public presentation.",
-          "mk": "Го дизајнирав и имплементирав frontend product experience и неговата јавна презентација."
+          "en": "Frontend engineer and equity partner, responsible for the frontend architecture, the product experience, and ongoing delivery.",
+          "mk": "Frontend инженер и партнер со удел, одговорен за frontend архитектурата, корисничкото искуство и континуираниот развој."
         },
         "challenge": {
           "en": "Present search, credit, billing, and administration workflows clearly while keeping a data-heavy interface responsive.",
-          "mk": "Јасно прикажување на search, credit, billing и administration workflows, со responsive однесување на data-heavy интерфејсот."
+          "mk": "Јасно да се прикажат пребарувањето, кредитите, наплатата и администрацијата, а интерфејсот со многу податоци да остане брз и прегледен."
         },
         "contribution": {
           "en": "Built and maintain the Angular 20 frontend, RxJS flows, AG Grid dashboards, HttpClient REST integrations, Firebase Hosting and Storage workflows, EmailJS messaging, PDF generation and viewing, and Stripe Checkout integration through the backend API.",
-          "mk": "Го изградив и го одржувам Angular 20 frontend-от, RxJS flows, AG Grid dashboards, HttpClient REST integrations, Firebase Hosting и Storage workflows, EmailJS messaging, PDF generation и viewing, како и Stripe Checkout интеграцијата преку backend API."
+          "mk": "Го изградив и го одржувам Angular 20 frontend-от: RxJS текови, AG Grid контролни табли, REST интеграции преку HttpClient, Firebase Hosting и Storage, пораки преку EmailJS, генерирање и прегледување PDF документи, како и Stripe Checkout интеграцијата преку backend API."
         },
         "outcome": {
-          "en": "A deployed product demonstrator covering the public site, authentication, dashboards, and operational workflows.",
-          "mk": "Објавен product demonstrator што ги опфаќа public site, authentication, dashboards и operational workflows."
+          "en": "A production platform with 200+ users and growing daily, covering the public site, authentication, search and requests, billing, dashboards, and administration.",
+          "mk": "Платформа во продукција со над 200 корисници и бројка што расте секојдневно, која ги опфаќа јавниот сајт, најавата, пребарувањето и барањата, наплатата, контролните табли и администрацијата."
         }
       },
       "technologies": ["Angular 20", "TypeScript 5", "RxJS", "HTML5", "SCSS/CSS", "Angular HttpClient", "REST APIs", "Firebase", "Firebase JavaScript SDK", "Firebase Hosting", "Firebase Storage", "AG Grid", "Bootstrap 5", "Bootstrap Icons", "Font Awesome", "@ngx-translate", "EmailJS", "jsPDF", "jsPDF AutoTable", "ng2-pdf-viewer", "PDF.js", "Stripe Checkout integration", "Angular CLI", "npm", "ESLint", "Angular ESLint", "Jasmine", "Karma", "Playwright"],
@@ -208,29 +210,29 @@
       "period": { "en": "2026", "mk": "2026" },
       "company": { "en": "Personal Portfolio", "mk": "Лично портфолио" },
       "summary": {
-        "en": "A bilingual software-engineering portfolio built as a maintainable product, with canonical content, accessible navigation, project case studies, automated tests, and static deployment.",
-        "mk": "Двојазично software-engineering портфолио изградено како maintainable производ, со канонска содржина, пристапна навигација, project case studies, автоматски тестови и static deployment."
+        "en": "This website: a bilingual (EN/MK) portfolio built with Next.js and TypeScript, where one data file drives the pages, the project case studies, and the generated PDF CVs, with automated tests before every deploy.",
+        "mk": "Оваа веб-страница: двојазично (EN/MK) портфолио изградено со Next.js и TypeScript, каде една датотека со податоци ги полни страниците, деталите за проектите и генерираните PDF CV-ја, со автоматски тестови пред секое објавување."
       },
       "caseStudy": {
         "context": {
-          "en": "A professional evidence base for job applications that brings experience, skills, projects, certifications, and CV documents into one focused product.",
-          "mk": "Професионална база на докази за аплицирање, што ги обединува искуството, вештините, проектите, сертификатите и CV документите во еден фокусиран производ."
+          "en": "One place where employers can see my experience, projects, and certifications, and download an up-to-date CV in English or Macedonian.",
+          "mk": "Едно место каде работодавците можат да го видат моето искуство, проектите и сертификатите и да преземат ажурно CV на англиски или македонски."
         },
         "role": {
-          "en": "Defined the product direction and built the bilingual portfolio, content model, project presentations, and release workflow.",
-          "mk": "Ја дефинирав насоката на производот и ги изградив двојазичното портфолио, content model-от, project презентациите и release workflow-от."
+          "en": "Designed and built the whole site: the content model, layout, project presentations, CV generation, and release workflow.",
+          "mk": "Ја дизајнирав и изградив целата страница: моделот на содржината, изгледот, презентацијата на проектите, генерирањето на CV-јата и процесот на објавување."
         },
         "challenge": {
           "en": "Present more than a decade of work clearly without turning the site into a long static CV or duplicating facts across languages and outputs.",
-          "mk": "Јасно прикажување на повеќе од една деценија работа без страницата да стане долго статично CV и без дуплирање факти низ јазиците и output форматите."
+          "mk": "Да прикажам повеќе од една деценија работа јасно, без страницата да стане долго статично CV и без истите факти рачно да се повторуваат низ јазиците, страницата и CV-јата."
         },
         "contribution": {
-          "en": "Implemented localized routes, section-aware navigation, canonical typed data, responsive project case studies, accessible dialogs, CV generation, Playwright coverage, and GitHub Pages delivery.",
-          "mk": "Имплементирав localized routes, section-aware навигација, канонски typed data, responsive project case studies, пристапни дијалози, CV генерирање, Playwright покриеност и GitHub Pages delivery."
+          "en": "Built localized routes, section-aware navigation, typed canonical data, responsive case-study dialogs, a Python script that generates the PDF CVs from the same data, Playwright end-to-end tests, and GitHub Pages deployment through GitHub Actions.",
+          "mk": "Изградив локализирани рути, навигација што ја следи тековната секција, канонски типизирани податоци, responsive дијалози за проектите, Python скрипта што ги генерира PDF CV-јата од истите податоци, Playwright end-to-end тестови и објавување на GitHub Pages преку GitHub Actions."
         },
         "outcome": {
-          "en": "A tested, statically deployed portfolio that can evolve through documented content and design decisions instead of isolated page edits.",
-          "mk": "Тестирано, статички објавено портфолио што може да се развива преку документирани content и design одлуки наместо преку изолирани измени на страницата."
+          "en": "A fast, statically hosted site where one change to the data updates both languages, the project pages, and the CVs.",
+          "mk": "Брза, статички објавена страница каде една измена во податоците ги ажурира двата јазика, проектите и CV-јата."
         }
       },
       "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Playwright", "GitHub Actions", "Static Export", "Responsive Design", "Accessibility"],
@@ -250,36 +252,37 @@
       "featured": true,
       "sortOrder": 20,
       "title": "Opera MES",
+      "includeInCvProjects": false,
       "type": { "en": "Enterprise product", "mk": "Enterprise производ" },
       "period": { "en": "2018 - Present", "mk": "2018 - Сега" },
       "company": { "en": "OPEN DATA / CYBERTEC", "mk": "OPEN DATA / CYBERTEC" },
       "summary": {
-        "en": "Manufacturing Execution System used to support and optimize production processes through reliable frontend workflows and long-term product maintenance.",
-        "mk": "Manufacturing Execution System за поддршка и оптимизација на производствени процеси преку стабилни frontend workflows и долгорочен product maintenance."
+        "en": "A Manufacturing Execution System for running and analyzing production. I have worked across all of its modules since 2018, from production and quality to machine and energy analytics.",
+        "mk": "Manufacturing Execution System за водење и анализа на производството. Од 2018 работам низ сите негови модули, од производство и квалитет до анализа на машини и енергија."
       },
       "caseStudy": {
         "context": {
-          "en": "A long-running Manufacturing Execution System supporting complex production and plant-management workflows.",
-          "mk": "Долгорочен Manufacturing Execution System за поддршка на сложени production и plant-management workflows."
+          "en": "Opera MES helps manufacturers run and analyze production. It covers Production, Materials, Quality, and Maintenance, plus analytics for plants, departments, work centers, machines, operators, products, orders, lots, and energy management.",
+          "mk": "Opera MES им помага на производителите да го водат и анализираат производството. Ги опфаќа Production, Materials, Quality и Maintenance, како и анализи за погони, оддели, работни центри, машини, оператори, производи, нарачки, лотови и управување со енергија."
         },
         "role": {
-          "en": "Frontend development, maintenance, and software design across the product's evolution at OPEN DATA and CYBERTEC.",
-          "mk": "Frontend development, maintenance и software design низ развојот на производот во OPEN DATA и CYBERTEC."
+          "en": "Frontend developer since 2018, first at OPEN DATA and, after the acquisition, at CYBERTEC. I make design decisions and deliver complete components and system-level features end to end.",
+          "mk": "Frontend developer од 2018, прво во OPEN DATA, а по аквизицијата во CYBERTEC. Донесувам дизајнерски одлуки и целосно имплементирам компоненти и системски функционалности."
         },
         "challenge": {
-          "en": "Evolve a data-dense enterprise interface while preserving reliable workflows for established production operations.",
-          "mk": "Развој на data-dense enterprise интерфејс со зачувување на стабилни workflows за воспоставени производствени операции."
+          "en": "Keep a large, data-dense application consistent and configurable across many modules while moving it through three major Angular versions without disrupting daily production work.",
+          "mk": "Голема апликација со многу податоци да остане конзистентна и прилагодлива низ многу модули, додека поминува низ три главни верзии на Angular, без да се попречи секојдневната работа во производството."
         },
         "contribution": {
-          "en": "Built and maintained production interfaces, reusable UI, grid and chart workflows, and improvements to usability, performance, and reliability.",
-          "mk": "Изградив и одржував production interfaces, reusable UI, grid и chart workflows и подобрувања во употребливост, перформанси и стабилност."
+          "en": "Reorganized the widget and chart-analysis layer with Plotly.js and built analytics dashboards; integrated a chart-analysis module into the DevExpress data grids; built internal systems that generate the application's JSON configuration files, its translation files, and its themes and color palettes for the UI and analyses; took part in the Angular 7 to 11 to 17 upgrades.",
+          "mk": "Ги преорганизирав виџетите и анализите со графикони во Plotly.js и изработив контролни табли со анализи; интегрирав модул за анализа со графикони во DevExpress табелите; изградив внатрешни системи за креирање на JSON конфигурациските фајлови на апликацијата, фајловите за преводи и темите со палети на бои за интерфејсот и анализите; учествував во надградбите од Angular 7 на 11 и 17."
         },
         "outcome": {
-          "en": "Continued product evolution with an emphasis on stable, maintainable interfaces for complex operational work.",
-          "mk": "Континуиран развој на производот со фокус на стабилни и maintainable интерфејси за сложена оперативна работа."
+          "en": "A configurable, themeable frontend that covers every production and analytics module of the product and remains in active development.",
+          "mk": "Прилагодлив frontend со поддршка за теми, кој ги покрива сите производствени и аналитички модули на производот и активно се развива."
         }
       },
-      "technologies": ["Web Engineering", "Software Design", "Software Infrastructure", "JavaScript", "JavaScriptMVC", "JavaScript Libraries", "TypeScript", "Angular", "Angular CLI", "CSS", "CSS Flexbox", "Bootstrap", "HTML5", "Plotly.js", "AG Grid", "JSON Web Token (JWT)", "Git", "D3.js"],
+      "technologies": ["JavaScript", "JavaScriptMVC", "TypeScript", "Angular", "Angular CLI", "CSS", "CSS Flexbox", "Bootstrap", "HTML5", "Plotly.js", "AG Grid", "DevExpress", "JSON Web Token (JWT)", "Git", "D3.js"],
       "featuredTechnologies": ["JavaScript", "TypeScript", "Angular", "AG Grid", "Plotly.js", "D3.js"],
       "links": {},
       "visualId": "opera-mes"
@@ -295,31 +298,31 @@
       "title": "DentCare Macedonia",
       "type": { "en": "Live project", "mk": "Проект во живо" },
       "period": { "en": "2026", "mk": "2026" },
-      "company": { "en": "Healthcare Website", "mk": "Healthcare веб-страница" },
+      "company": { "en": "Healthcare Website", "mk": "Веб-страница за здравство" },
       "summary": {
-        "en": "A responsive dental tourism website for patients planning treatment in Macedonia, with multilingual content, consultation flows, travel guidance, and Firebase hosting.",
-        "mk": "Responsive dental tourism веб-страница за пациенти што планираат стоматолошки третман во Македонија, со повеќејазична содржина, consultation flows, travel guidance и Firebase hosting."
+        "en": "A multilingual dental-tourism website that helps patients from abroad plan treatment in Macedonia: treatments and prices, travel guidance, and a simple consultation request. Built with Angular and hosted on Firebase.",
+        "mk": "Повеќејазична веб-страница за стоматолошки туризам што им помага на пациентите од странство да планираат третман во Македонија: третмани и цени, совети за патување и едноставно барање за консултација. Изградена со Angular и хостирана на Firebase."
       },
       "caseStudy": {
         "context": {
           "en": "A multilingual dental-tourism website for patients planning treatment and travel to Macedonia.",
-          "mk": "Повеќејазична dental-tourism веб-страница за пациенти што планираат третман и патување во Македонија."
+          "mk": "Повеќејазична веб-страница за стоматолошки туризам, за пациенти што планираат третман и патување во Македонија."
         },
         "role": {
           "en": "Designed and implemented the responsive website and its consultation journey.",
-          "mk": "Ја дизајнирав и имплементирав responsive веб-страницата и нејзиниот consultation journey."
+          "mk": "Ја дизајнирав и изградив responsive веб-страницата и процесот за барање консултација."
         },
         "challenge": {
           "en": "Turn treatment, pricing, warranty, and travel information into a clear multilingual experience with a simple inquiry path.",
-          "mk": "Претворање на treatment, pricing, warranty и travel информации во јасно повеќејазично искуство со едноставен inquiry path."
+          "mk": "Информациите за третмани, цени, гаранција и патување да станат јасно повеќејазично искуство со едноставен начин за испраќање барање."
         },
         "contribution": {
           "en": "Built the Angular standalone component architecture, responsive SCSS and Bootstrap UI, EmailJS inquiry flow, and Firebase deployment.",
-          "mk": "Изградив Angular standalone component архитектура, responsive SCSS и Bootstrap UI, EmailJS inquiry flow и Firebase deployment."
+          "mk": "Изградив архитектура со Angular standalone компоненти, responsive интерфејс со SCSS и Bootstrap, форма за барања преку EmailJS и објавување на Firebase."
         },
         "outcome": {
           "en": "A deployed public website that brings treatment, clinic, travel, and consultation information into one coherent journey.",
-          "mk": "Објавена јавна веб-страница што ги обединува treatment, clinic, travel и consultation информациите во едно кохерентно корисничко патување."
+          "mk": "Објавена јавна веб-страница што ги обединува информациите за третманите, клиниката, патувањето и консултациите на едно место."
         }
       },
       "technologies": ["Angular", "Standalone Components", "Bootstrap", "HTML5", "SCSS", "EmailJS", "Firebase", "Responsive Design"],

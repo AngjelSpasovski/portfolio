@@ -3,6 +3,9 @@ from pathlib import Path
 
 from PIL import Image as PILImage
 from PIL import ImageDraw, ImageOps
+from reportlab.graphics import renderPDF
+from reportlab.graphics.barcode.qr import QrCodeWidget
+from reportlab.graphics.shapes import Drawing
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
@@ -16,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROFILE_IMAGE = ROOT / "public" / "images" / "profile.jpg"
 TMP_AVATAR = ROOT / "output" / "pdf" / "profile-avatar.png"
 PORTFOLIO_DATA_FILE = ROOT / "src" / "data" / "portfolio-data.json"
+PORTFOLIO_URL = "https://angjelspasovski.github.io/portfolio/{locale}/"
 
 OUTPUTS = {
     locale: {
@@ -59,9 +63,10 @@ COPY = {
     "en": {
         "name": "ANGJEL SPASOVSKI",
         "role": "Software Engineer",
-        "hero_summary": "Software Engineer with 10+ years of experience in web application development, frontend engineering, enterprise software products, and reliable user interfaces for complex business workflows.",
+        "hero_summary": "Frontend engineer with 10+ years of experience building data-heavy enterprise applications in Angular: production analytics, dashboards, configurable interfaces, and the internal tooling behind them.",
         "location": "Skopje, Macedonia",
         "page": "Page",
+        "portfolio_qr": "Portfolio",
         "profile": "Profile",
         "experience": "Experience",
         "technical_stack": "Technical Stack",
@@ -77,16 +82,17 @@ COPY = {
         "contribution": "Contribution",
         "outcome": "Outcome",
         "technologies": "Technologies",
-        "education_line": "<b>BSc Computer Science</b>, UKIM | <b>Languages:</b> English, Macedonian",
-        "education_ats": "BSc Computer Science | UKIM",
-        "languages_ats": "English, Macedonian",
+        "education_line": "<b>BSc Computer Science</b>, Faculty of Natural Sciences and Mathematics, UKIM, 2010 - 2014 | <b>Languages:</b> English (C2), Macedonian (native)",
+        "education_ats": "BSc Computer Science, Informatics (Internet and Mobile Technologies) | Faculty of Natural Sciences and Mathematics, Ss. Cyril and Methodius University, Skopje | 2010 - 2014",
+        "languages_ats": "English (C2), Macedonian (native)",
     },
     "mk": {
         "name": "АНЃЕЛ СПАСОВСКИ",
         "role": "Софтверски инженер",
-        "hero_summary": "Софтверски инженер со 10+ години искуство во развој на веб-апликации, frontend инженеринг, enterprise производи и стабилни кориснички интерфејси за сложени деловни процеси.",
+        "hero_summary": "Frontend инженер со 10+ години искуство во градење enterprise апликации со многу податоци во Angular: анализа на производство, контролни табли, прилагодливи интерфејси и внатрешните алатки зад нив.",
         "location": "Скопје, Македонија",
         "page": "Страница",
+        "portfolio_qr": "Портфолио",
         "profile": "Профил",
         "experience": "Работно искуство",
         "technical_stack": "Технички стек",
@@ -102,9 +108,9 @@ COPY = {
         "contribution": "Придонес",
         "outcome": "Резултат",
         "technologies": "Технологии",
-        "education_line": "<b>Дипломиран инженер по информатика</b>, УКИМ | <b>Јазици:</b> англиски, македонски",
-        "education_ats": "Дипломиран инженер по информатика | УКИМ",
-        "languages_ats": "Англиски, македонски",
+        "education_line": "<b>Дипломиран инженер по информатика</b>, ПМФ, УКИМ, 2010 - 2014 | <b>Јазици:</b> англиски (C2), македонски (мајчин)",
+        "education_ats": "Дипломиран инженер по информатика, насока Интернет и мобилни технологии | Природно-математички факултет, Универзитет „Св. Кирил и Методиј“, Скопје | 2010 - 2014",
+        "languages_ats": "Англиски (C2), македонски (мајчин)",
     },
 }
 
@@ -173,6 +179,30 @@ def tag_table(items):
     return paragraph(" / ".join(items), STYLES["tags"])
 
 
+class QrLink(Flowable):
+    """A QR code that also works as a clickable link in the PDF."""
+
+    def __init__(self, url, size, caption):
+        super().__init__()
+        self.url = url
+        self.size = size
+        self.caption = caption
+        self.caption_height = 3.6 * mm
+        self.width = size
+        self.height = size + self.caption_height
+
+    def draw(self):
+        widget = QrCodeWidget(self.url, barLevel="M", barBorder=0)
+        x0, y0, x1, y1 = widget.getBounds()
+        drawing = Drawing(self.size, self.size, transform=[self.size / (x1 - x0), 0, 0, self.size / (y1 - y0), 0, 0])
+        drawing.add(widget)
+        renderPDF.draw(drawing, self.canv, 0, self.caption_height)
+        self.canv.setFillColor(MUTED)
+        self.canv.setFont(FONT_BOLD, 6.2)
+        self.canv.drawCentredString(self.size / 2, 0.6 * mm, self.caption)
+        self.canv.linkURL(self.url, (0, 0, self.size, self.height), relative=1)
+
+
 def build_avatar():
     TMP_AVATAR.parent.mkdir(parents=True, exist_ok=True)
     with PILImage.open(PROFILE_IMAGE) as image:
@@ -205,7 +235,20 @@ def hero_block(locale):
         paragraph(copy["hero_summary"], STYLES["summary"]),
     ]
     avatar = RLImage(str(avatar_path), width=24 * mm, height=24 * mm)
-    layout = Table([[text_content, avatar]], colWidths=[129 * mm, 25 * mm])
+    qr = QrLink(PORTFOLIO_URL.format(locale=locale), 15 * mm, copy["portfolio_qr"])
+    side = Table([[avatar], [Spacer(1, 2 * mm)], [qr]], colWidths=[25 * mm])
+    side.setStyle(
+        TableStyle(
+            [
+                ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+            ]
+        )
+    )
+    layout = Table([[text_content, side]], colWidths=[129 * mm, 25 * mm])
     layout.setStyle(
         TableStyle(
             [
@@ -447,7 +490,8 @@ def build_ats_cv(locale):
         paragraph(
             f"{copy['location']} | angjel.spasovski@gmail.com | "
             "<link href='https://github.com/AngjelSpasovski'>github.com/AngjelSpasovski</link> | "
-            "<link href='https://www.linkedin.com/in/angjel-spasovski/'>linkedin.com/in/angjel-spasovski</link>",
+            "<link href='https://www.linkedin.com/in/angjel-spasovski/'>linkedin.com/in/angjel-spasovski</link> | "
+            f"<link href='{PORTFOLIO_URL.format(locale=locale)}'>angjelspasovski.github.io/portfolio</link>",
             ATS_STYLES["contact"],
         ),
     ]
@@ -685,7 +729,7 @@ def document_data(locale):
                 PORTFOLIO_DATA["projects"],
                 key=lambda project: (not project["current"], project["sortOrder"]),
             )
-            if item["status"] == "published" and item["featured"]
+            if item["status"] == "published" and item["featured"] and item.get("includeInCvProjects", True)
         ],
         "certifications": [
             {
